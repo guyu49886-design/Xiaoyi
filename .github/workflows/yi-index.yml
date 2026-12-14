@@ -1,0 +1,38 @@
+name: Publish Yi version
+on:
+  release:
+    types: [published, edited, released, unpublished, deleted]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: yi-index
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read latest stable tag and publish only the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INDEX_KEY: ${{ secrets.YI_INDEX_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(gh api repos/guyu49886-design/Xiaoyi/releases/latest --jq 'select(.draft == false and .prerelease == false) | .tag_name')
+          [[ "$tag" =~ ^v?[0-9]{1,8}\.[0-9]{1,8}\.[0-9]{1,8}$ ]]
+          umask 077
+          dir=$(mktemp -d)
+          trap 'rm -f "$dir/key"' EXIT
+          printf '%s\n' "$INDEX_KEY" > "$dir/key"
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$dir/hosts"
+          export GIT_SSH_COMMAND="ssh -i $dir/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$dir/hosts"
+          git clone --depth 1 --branch main git@github.com:guyu49886-design/Xiaoyi-Updates.git "$dir/public"
+          cd "$dir/public"
+          printf '%s\n' "${tag#v}" > version.txt
+          git add version.txt
+          git diff --cached --quiet && exit 0
+          git -c user.name=Yi -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Update $tag"
+          git push origin HEAD:main
