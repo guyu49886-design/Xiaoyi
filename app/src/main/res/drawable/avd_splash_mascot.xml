@@ -9,4 +9,6 @@
     <target
         android:name="right_eye_blink"
         android:animation="@animator/splash_right_eye_blink" />
+    <target android:name="hover" android:animation="@animator/yi_hover"/>
+    <target android:name="spark" android:animation="@animator/yi_spark"/>
 </animated-vector>

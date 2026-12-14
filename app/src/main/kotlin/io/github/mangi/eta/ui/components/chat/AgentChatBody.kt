@@ -1379,6 +1379,11 @@ private fun EmptyChatState(
                         color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     )
                 } else {
+                    if (!isCompactHeight) {
+                        Image(painterResource(R.drawable.yi_avatar), contentDescription = "Eta yi",
+                            modifier = Modifier.size(64.dp))
+                        Spacer(Modifier.height(10.dp))
+                    }
                     if (scene != null && !isCompactHeight) {
                         Spacer(Modifier.height(15.dp))
                         Text("✦  " + stringResource(scene.name) + "  ✦",

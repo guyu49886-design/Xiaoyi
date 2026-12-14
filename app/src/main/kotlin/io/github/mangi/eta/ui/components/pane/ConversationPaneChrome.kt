@@ -286,9 +286,9 @@ private fun PaneBrandHeader(modifier: Modifier = Modifier) {
             contentAlignment = Alignment.Center,
         ) {
             Image(
-                painter = painterResource(R.drawable.ic_splash_mascot),
+                painter = painterResource(R.drawable.yi_avatar),
                 contentDescription = null,
-                modifier = Modifier.requiredSize(48.dp),
+                modifier = Modifier.requiredSize(29.dp),
             )
         }
         Spacer(Modifier.width(8.dp))

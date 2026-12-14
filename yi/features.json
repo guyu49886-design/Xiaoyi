@@ -32,7 +32,8 @@
   "app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatBody.kt": [
     "ChatThemeBackdrop(",
     "preset.artwork",
-    "ChatThemeBackdrop(bottomPadding = bottomInset, reading = true)"
+    "ChatThemeBackdrop(bottomPadding = bottomInset, reading = true)",
+    "R.drawable.yi_avatar"
   ],
   "app/src/main/assets/yi_base.png": [],
   "app/src/main/assets/yi_actions.png": [],
@@ -141,5 +142,16 @@
   "app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/YiUpdates.kt": [
     "validQuarkShare",
     "AppUpdateChecker.fetchLatest"
+  ],
+  "app/src/main/res/drawable/avd_splash_mascot.xml": [
+    "yi_hover",
+    "yi_spark"
+  ],
+  "app/src/main/res/drawable/yi_avatar.xml": [
+    "spark",
+    "left_eye_blink"
+  ],
+  "app/src/main/res/drawable/ic_launcher_foreground.xml": [
+    "right_eye_blink"
   ]
 }
