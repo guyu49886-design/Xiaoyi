@@ -93,7 +93,8 @@
   ],
   "app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/SettingsScreen.kt": [
     "SceneBanner(",
-    "YiUpdates {"
+    "YiUpdates {",
+    "yi_dashboard"
   ],
   "app/src/main/res/values/yi_scenes.xml": [
     "小伊 · 星海来信"
@@ -134,7 +135,9 @@
   ],
   "app/src/main/kotlin/io/github/mangi/eta/ui/screens/browser/BrowserTools.kt": [
     "document.documentElement",
-    "performance.getEntriesByType"
+    "performance.getEntriesByType",
+    "YiPrimary",
+    "清空输出"
   ],
   "app/src/main/kotlin/io/github/mangi/eta/data/update/AppUpdateChecker.kt": [
     "guyu49886-design/Xiaoyi/releases/latest",
@@ -155,5 +158,10 @@
   "app/src/main/res/drawable-nodpi/yi_peek.png": [],
   "app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPaneChrome.kt": [
     "R.drawable.yi_peek"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/components/YiControls.kt": [
+    "YiHero",
+    "YiTabs",
+    "YiPrimary"
   ]
 }

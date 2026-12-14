@@ -21,8 +21,9 @@ internal fun BrowserTools(session: AgentBrowserSession, url: String, host: Strin
         }
         onDispose { session.inspectPage(null) }
     }
-    YiPanel("开发者工具 · $host", close) {
-        Text("仅在当前页运行。脚本可以读取网页数据、代你操作，请只运行自己信任的代码。")
+    YiPanel("开发者工具", close) {
+        YiHero(host, "当前标签页   /   WebView")
+        YiNote("脚本能读取并操作当前网页，请只运行可信代码。")
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             YiAction("DOM") { session.runPageScript(url, "document.documentElement.outerHTML.slice(0,7500)") }
             YiAction("资源耗时") { session.runPageScript(url,
@@ -30,15 +31,18 @@ internal fun BrowserTools(session: AgentBrowserSession, url: String, host: Strin
             YiAction("页面信息") { session.runPageScript(url,
                 "({title:document.title,viewport:[innerWidth,innerHeight],nodes:document.querySelectorAll('*').length})") }
         }
-        YiInput("JavaScript", source, lines = 6) { source = it.take(32768) }
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            YiAction("运行") { session.runPageScript(url, source) }
-            YiAction("清空") { output = "" }
-            YiAction("关闭") { close() }
+        YiInput("JavaScript", source, lines = 6, code = true) { source = it.take(32768) }
+        YiPrimary("运行 JavaScript") { if (source.isNotBlank()) session.runPageScript(url, source) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("控制台", style = top.yukonga.miuix.kmp.theme.MiuixTheme.textStyles.title3,
+                modifier = Modifier.padding(vertical = 10.dp))
+            YiAction("清空输出") { output = "" }
         }
         SelectionContainer {
-            Text(output.ifEmpty { "控制台 · 等待输出" }, fontFamily = FontFamily.Monospace,
-                modifier = Modifier.heightIn(max = 260.dp).verticalScroll(rememberScrollState()))
+            Text(output.ifEmpty { "› 等待脚本结果或页面日志" },
+                color = androidx.compose.ui.graphics.Color(0xffb1f5dd), fontSize = androidx.compose.ui.unit.TextUnit(13f, androidx.compose.ui.unit.TextUnitType.Sp), fontFamily = FontFamily.Monospace,
+                modifier = Modifier.fillMaxWidth().background(androidx.compose.ui.graphics.Color(0xff182233),
+                    androidx.compose.foundation.shape.RoundedCornerShape(16.dp)).padding(14.dp).heightIn(min = 90.dp, max = 260.dp).verticalScroll(rememberScrollState()))
         }
     }
 }

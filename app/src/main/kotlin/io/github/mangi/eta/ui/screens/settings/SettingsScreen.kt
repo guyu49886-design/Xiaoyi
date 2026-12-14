@@ -351,11 +351,28 @@ private fun SettingsPageContent(
         }
     }
 
+    var category by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }
     ScaffoldPage(
         title = stringResource(R.string.ui_set_up_7debf9),
         onBack = onBack,
     ) {
         item(key = "scene_cover") { io.github.mangi.eta.ui.app.SceneBanner() }
+        item(key = "yi_dashboard") {
+            androidx.compose.foundation.layout.Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+                io.github.mangi.eta.ui.components.YiHero("Eta yi   " + io.github.mangi.eta.BuildConfig.VERSION_NAME,
+                    "独立共存版  ·  小伊陪伴", true)
+                io.github.mangi.eta.ui.components.YiTabs(listOf("检查更新", "工作区", "模型服务"), -1) {
+                    when (it) {
+                        0 -> showYiUpdates = true
+                        1 -> onNavigate(AppRoute.Workspace)
+                        else -> onNavigate(AppRoute.ModelProviders)
+                    }
+                }
+                io.github.mangi.eta.ui.components.YiTabs(listOf("全部", "对话", "工具", "系统"), category) { category = it }
+            }
+        }
+        if (category == 0 || category == 1) {
         item(key = "section_agent_title") {
             SmallTitle(stringResource(R.string.settings_llm_providers))
         }
@@ -419,6 +436,8 @@ private fun SettingsPageContent(
             }
         }
 
+        }
+        if (category == 0 || category == 2) {
         item(key = "section_extensions_title") {
             SmallTitle(stringResource(R.string.settings_extensions))
         }
@@ -492,6 +511,8 @@ private fun SettingsPageContent(
             }
         }
 
+        }
+        if (category == 0 || category == 3) {
         item(key = "section_general_title") {
             SmallTitle(stringResource(R.string.settings_general))
         }
@@ -631,6 +652,7 @@ private fun SettingsPageContent(
             }
         }
 
+        }
         item(key = "section_about_title") {
             SmallTitle(stringResource(R.string.ui_about_bed172))
         }
@@ -642,7 +664,7 @@ private fun SettingsPageContent(
                 )
                 BasicComponent(
                     title = "检查更新",
-                    summary = "Eta yi · GitHub 私有发布页 / 夸克网盘",
+                    summary = "自动提醒、版本检查与下载渠道",
                     onClick = { showYiUpdates = true },
                 )
                 BasicComponent(
