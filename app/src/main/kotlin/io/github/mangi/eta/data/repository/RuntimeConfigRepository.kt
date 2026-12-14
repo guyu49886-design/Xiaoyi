@@ -210,15 +210,18 @@ internal object RuntimeConfigRepository {
         role: SubagentRoleSettings? = null,
         resolveModel: (String) -> Pair<ProviderSetting, Model>?,
     ): AgentModelClient.ModelConfig {
-        if (forked || role?.model == SubagentRoleModel.PARENT) return primaryConfig
+        if (forked) return primaryConfig
+        val parent = role?.model == SubagentRoleModel.PARENT
+        val roleEffort = role?.resolvedReasoningEffort
+        if (parent && roleEffort == null) return primaryConfig
         val roleModel = role?.takeIf { it.model == SubagentRoleModel.PREFERRED }?.modelId
-        val chosenPair = roleModel?.takeIf(String::isNotBlank)?.let(resolveModel)
+        val chosenPair = if (parent) null else roleModel?.takeIf(String::isNotBlank)?.let(resolveModel)
             ?: settings.modelId?.takeIf(String::isNotBlank)?.let(resolveModel)
         val base = chosenPair?.let { (provider, model) ->
             buildRuntimeConfig(provider, model)
         } ?: primaryConfig
 
-        val explicitEffort = settings.resolvedReasoningEffort
+        val explicitEffort = roleEffort ?: settings.resolvedReasoningEffort
         val effort = when {
             explicitEffort != null -> {
                 val capabilities = base.reasoningCapabilities

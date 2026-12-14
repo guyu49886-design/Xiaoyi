@@ -31,4 +31,10 @@
     <string name="subagent_role_planning_mission">把工作拆成可執行的步驟，明確相依關係。</string>
     <string name="subagent_role_review">評估員</string>
     <string name="subagent_role_review_mission">按驗收標準檢查交付物並報告差距。</string>
+    <string name="role_effort_follow">跟隨子智能體</string>
+    <string name="role_execute_short">可執行</string>
+    <string name="role_effort_off">關閉</string>
+    <string name="role_effort_unavailable">目前模型暫無可選思考檔位</string>
+    <string name="role_effort_adjusted">目前模型將使用 %1$s，保留原偏好</string>
+    <string name="role_effort_inherited">沿用目前模型設定</string>
 </resources>

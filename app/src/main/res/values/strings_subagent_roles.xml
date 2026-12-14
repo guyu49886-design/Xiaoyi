@@ -31,4 +31,10 @@
     <string name="subagent_role_planning_mission">Break work into actionable steps and identify dependencies.</string>
     <string name="subagent_role_review">Reviewer</string>
     <string name="subagent_role_review_mission">Check the deliverable against the acceptance criteria and report gaps.</string>
+    <string name="role_effort_follow">Follow Subagent</string>
+    <string name="role_execute_short">Tools</string>
+    <string name="role_effort_off">Off</string>
+    <string name="role_effort_unavailable">No adjustable reasoning level</string>
+    <string name="role_effort_adjusted">Adjusted to %1$s for this model</string>
+    <string name="role_effort_inherited">Use the current model settings</string>
 </resources>

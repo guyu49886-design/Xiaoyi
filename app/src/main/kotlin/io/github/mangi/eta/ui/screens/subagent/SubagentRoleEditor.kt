@@ -18,6 +18,10 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.mangi.eta.R
+import io.github.mangi.eta.data.model.ReasoningEffort
+import io.github.mangi.eta.data.model.SubagentSettings
+import io.github.mangi.eta.data.model.ProviderSetting
+import io.github.mangi.eta.data.model.enabledModel
 import io.github.mangi.eta.data.model.SubagentRole
 import io.github.mangi.eta.data.model.SubagentRoleModel
 import io.github.mangi.eta.data.model.SubagentRoleSettings
@@ -53,7 +57,8 @@ internal fun SubagentRoleEditorScreen(roleId: String, onBack: () -> Unit) {
     }
     val providers by ProviderRepository.providersFlow().collectAsStateWithLifecycle(initialValue = emptyList())
     val pickerState = remember(providers) { AgentModelPickerProjector.project(providers, null, null) }
-    SubagentRoleEditor(role, saved, pickerState, onBack)
+    val primaryId by RuntimeConfigRepository.selectedModelIdFlow().collectAsStateWithLifecycle(initialValue = null)
+    SubagentRoleEditor(role, saved, pickerState, providers, primaryId, settings ?: return, onBack)
 }
 
 @Composable
@@ -61,6 +66,9 @@ private fun SubagentRoleEditor(
     role: SubagentRole,
     saved: SubagentRoleSettings,
     pickerState: AgentModelPickerUiState,
+    providers: List<ProviderSetting>,
+    primaryId: String?,
+    settings: SubagentSettings,
     onBack: () -> Unit,
 ) {
     val defaultName = stringResource(role.titleRes)
@@ -73,6 +81,23 @@ private fun SubagentRoleEditor(
     var readonly by rememberSaveable(role.id) { mutableStateOf(saved.readonly) }
     var model by rememberSaveable(role.id) { mutableStateOf(saved.model) }
     var modelId by rememberSaveable(role.id) { mutableStateOf(saved.modelId) }
+    var effortValue by rememberSaveable(role.id) { mutableStateOf(saved.reasoningEffort) }
+    val selected = ReasoningEffort.fromWireValue(effortValue)
+    val parent = model == SubagentRoleModel.PARENT
+    val target = remember(providers, model, modelId, settings.modelId, primaryId) {
+        val preferred = if (model == SubagentRoleModel.PREFERRED) providers.enabledModel(modelId) else null
+        val secondary = if (parent) null else providers.enabledModel(settings.modelId)
+        preferred ?: secondary ?: providers.enabledModel(primaryId)
+    }
+    val capabilities = remember(target) {
+        target?.let { RuntimeConfigRepository.reasoningCapabilities(it.provider, it.model) }
+    }
+    // Keep preferences across temporary model outages, and allow clearing them.
+    val options = (listOf<ReasoningEffort?>(null) + capabilities?.selectableEfforts.orEmpty() +
+        listOfNotNull(selected)).distinct()
+    val inherited = if (parent) null else settings.resolvedReasoningEffort
+    val requested = selected ?: inherited
+    val effective = requested?.let { capabilities?.normalize(it) }
     var showModelPicker by rememberSaveable { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
     var saveFailed by remember { mutableStateOf(false) }
@@ -101,6 +126,7 @@ private fun SubagentRoleEditor(
                         enabled = enabled,
                         readonly = readonly,
                         model = model,
+                        reasoningEffort = selected?.wireValue,
                         modelId = modelId.takeIf { model == SubagentRoleModel.PREFERRED },
                     )
                     saving = true
@@ -223,7 +249,26 @@ private fun SubagentRoleEditor(
                         onClick = { showModelPicker = true },
                     )
                 }
+                val follow = stringResource(
+                    if (parent) R.string.subagent_settings_follow_primary else R.string.role_effort_follow
+                )
+                GlassDropdownPreference(
+                    title = stringResource(R.string.subagent_settings_reasoning),
+                    items = options.map { it?.let { value -> roleEffortLabel(value) } ?: follow },
+                    selectedIndex = options.indexOf(selected),
+                    enabled = !saving && options.size > 1,
+                    backdrop = currentGlassOverlayBackdrop(),
+                    onSelectedIndexChange = { effortValue = options[it]?.wireValue },
+                )
             }
+            val preview = when {
+                capabilities == null -> stringResource(R.string.role_effort_unavailable)
+                effective != null && effective != requested ->
+                    stringResource(R.string.role_effort_adjusted, roleEffortLabel(effective))
+                effective != null -> roleEffortLabel(effective)
+                else -> stringResource(R.string.role_effort_inherited)
+            }
+            FooterHint(text = listOfNotNull(target?.model?.displayName, preview).joinToString(" · "))
             if (model == SubagentRoleModel.PREFERRED) {
                 FooterHint(text = stringResource(R.string.subagent_role_model_hint))
             }
@@ -240,6 +285,7 @@ private fun SubagentRoleEditor(
                     readonly = role.defaults.readonly
                     model = role.defaults.model
                     modelId = null
+                    effortValue = null
                 },
             )
             if (saveFailed) FooterHint(text = stringResource(R.string.subagent_role_save_failed))

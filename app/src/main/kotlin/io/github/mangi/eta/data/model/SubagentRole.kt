@@ -13,7 +13,12 @@ internal data class SubagentRoleSettings(
     val readonly: Boolean,
     val model: SubagentRoleModel = SubagentRoleModel.DEFAULT,
     val modelId: String? = null,
+    // null inherits the route, "default" explicitly delegates to the model.
+    val reasoningEffort: String? = null,
 ) {
+    val resolvedReasoningEffort: ReasoningEffort?
+        get() = ReasoningEffort.fromWireValue(reasoningEffort)
+
     companion object {
         const val MAX_NAME_LENGTH = 48
         const val MAX_MISSION_LENGTH = 1000

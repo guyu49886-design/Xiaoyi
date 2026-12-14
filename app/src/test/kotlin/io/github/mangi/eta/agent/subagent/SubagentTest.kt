@@ -25,6 +25,8 @@ import io.github.mangi.eta.agent.skill.SkillContext
 import io.github.mangi.eta.agent.tool.AgentToolCapabilities
 import io.github.mangi.eta.agent.tool.ToolExecutionDecision
 import io.github.mangi.eta.data.model.Model
+import io.github.mangi.eta.data.model.ModelReasoningCapabilities
+import io.github.mangi.eta.data.model.ReasoningEffort
 import io.github.mangi.eta.data.model.OpenAiCompatibleProviderSetting
 import io.github.mangi.eta.data.model.SubagentRole
 import io.github.mangi.eta.data.model.SubagentRoleModel
@@ -283,6 +285,34 @@ class SubagentTest {
         } finally {
             SubagentSessionStore.clearConversation(scopeKey)
         }
+    }
+
+    @Test
+    fun preferredRoleUsesItsOwnEffortsBeforeSecondaryDefaults() {
+        val worker = Model(
+            id = "worker-id", modelId = "worker", displayName = "Worker",
+            reasoningCapabilities = ModelReasoningCapabilities(
+                supportedEfforts = listOf(ReasoningEffort.LOW, ReasoningEffort.MEDIUM),
+            ),
+        )
+        val provider = OpenAiCompatibleProviderSetting(
+            id = "p1", name = "Test", baseUrl = "https://example.invalid/v1",
+            apiKey = "test", models = listOf(worker),
+        )
+        val config = RuntimeConfigRepository.resolveSubagentModelConfig(
+            testModelConfig(terminalTools = false),
+            SubagentSettings(modelId = "secondary", reasoningEffort = "low"),
+            role = SubagentRole.DEVELOPMENT.defaults.copy(
+                model = SubagentRoleModel.PREFERRED, modelId = worker.id, reasoningEffort = "high",
+            ),
+        ) { id ->
+            assertEquals(worker.id, id)
+            provider to worker
+        }
+        assertEquals("worker", config.model)
+        assertEquals(ReasoningEffort.MEDIUM, config.effectiveReasoningEffort)
+        assertTrue(config.thinkingEnabled)
+        assertFalse(config.terminalTools)
     }
 
     @Test

@@ -18,6 +18,7 @@ import io.github.mangi.eta.R
 import io.github.mangi.eta.config.Prefs
 import io.github.mangi.eta.data.model.ReasoningEffort
 import io.github.mangi.eta.data.model.SubagentRole
+import io.github.mangi.eta.data.model.SubagentRoleModel
 import io.github.mangi.eta.data.model.SubagentSettings
 import io.github.mangi.eta.data.model.enabledModel
 import io.github.mangi.eta.data.provider.BuiltinProviders
@@ -230,14 +231,28 @@ internal fun SubagentSettingsScreen(
         }
 
         item(key = "role_group") {
-            SmallTitle(stringResource(R.string.subagent_roles_title))
+            val roles = SubagentRole.entries
+            val active = roles.count { subagentSettings.roleSettings(it).enabled }
+            val count = if (storedSettings == null) "" else "  $active/" + roles.size
+            SmallTitle(stringResource(R.string.subagent_roles_title) + count)
             Card(modifier = Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)) {
                 SubagentRole.entries.forEach { role ->
                     val settings = subagentSettings.roleSettings(role)
                     val summary = settings.mission ?: stringResource(role.missionRes)
+                    val mode = stringResource(
+                        if (settings.readonly) R.string.subagent_role_mode_readonly else R.string.role_execute_short
+                    )
+                    val effort = settings.resolvedReasoningEffort?.let { roleEffortLabel(it) }
+                        ?: stringResource(if (settings.model == SubagentRoleModel.PARENT)
+                            R.string.subagent_settings_follow_primary else R.string.role_effort_follow)
+                    val preferred = if (settings.model == SubagentRoleModel.PREFERRED) {
+                        providers.enabledModel(settings.modelId)?.model?.displayName
+                            ?: stringResource(R.string.subagent_role_model_unavailable)
+                    } else null
+                    val details = listOfNotNull(mode, effort, preferred).joinToString(" · ")
                     ArrowPreference(
                         title = settings.name ?: stringResource(role.titleRes),
-                        summary = if (settings.enabled) summary
+                        summary = if (settings.enabled) "$details\n$summary"
                         else stringResource(R.string.subagent_role_disabled_summary, summary),
                         enabled = storedSettings != null,
                         onClick = { onEditRole(role) },
@@ -285,4 +300,11 @@ internal fun SubagentSettingsScreen(
             FooterHint(text = stringResource(R.string.subagent_settings_footer_hint))
         }
     }
+}
+
+@Composable
+internal fun roleEffortLabel(effort: ReasoningEffort): String = when (effort) {
+    ReasoningEffort.DEFAULT -> stringResource(R.string.subagent_i18n_reasoning_auto)
+    ReasoningEffort.OFF -> stringResource(R.string.role_effort_off)
+    else -> effort.displayName
 }
