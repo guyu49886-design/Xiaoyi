@@ -2,6 +2,6 @@
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
     <group android:translateX="0" android:translateY="0">
-<path android:fillType="evenOdd" android:fillColor="#FFFFFF" android:pathData="M29,50 Q28,43 30,34 Q31,29 36,31 L47,37 Q54,35 61,37 L72,31 Q77,29 78,34 Q80,42 79,50 Q84,57 81,66 Q77,78 54,78 Q31,78 27,66 Q24,57 29,50ZM33,58 C33,48 42,46 54,46 C66,46 75,48 75,58 C75,68 67,70 54,70 C41,70 33,68 33,58ZM41,55 a3,3 0,0 1,6,0 v5 a3,3 0,0 1,-6,0Z M61,55 a3,3 0,0 1,6,0 v5 a3,3 0,0 1,-6,0Z M54,22 Q55,29 61,30 Q55,31 54,38 Q53,31 47,30 Q53,29 54,22Z"/>
+<path android:fillType="evenOdd" android:fillColor="#FFFFFF" android:pathData="M32,57 C29,44 38,33 51,32 C43,25 56,19 61,25 Q64,29 59,30 Q62,25 56,26 Q51,27 54,32 C69,31 79,43 76,57 Q86,59 84,69 Q82,77 70,76 Q72,74 71,71 Q65,76 54,76 Q43,76 37,71 Q36,74 38,76 Q26,77 24,69 Q22,59 32,57ZM36,60 Q38,51 46,46 Q52,53 59,51 Q61,50 63,45 Q73,51 72,61 C72,78 36,78 36,60ZM42,60 a3,3 0,0 1,6,0 v3 a3,3 0,0 1,-6,0Z M60,60 a3,3 0,0 1,6,0 v3 a3,3 0,0 1,-6,0Z M68,36 L70,40 L74,40 L71,43 L72,46 L68,44 L64,46 L65,43 L62,40 L66,40Z"/>
     </group>
 </vector>
