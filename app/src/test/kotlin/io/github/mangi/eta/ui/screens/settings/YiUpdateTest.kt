@@ -6,6 +6,8 @@ import org.junit.Test
 
 class YiUpdateTest {
     @Test fun links() {
+        assertEquals("https://pan.quark.cn/s/9705e3af06cf", YI_QUARK)
+        assertTrue(validQuarkShare(YI_QUARK))
         assertTrue(validQuarkShare("https://pan.quark.cn/s/abc123?pwd=1234"))
         assertFalse(validQuarkShare("http://pan.quark.cn/s/abc123"))
         assertFalse(validQuarkShare("https://pan.quark.cn@fake.org/s/abc123"))

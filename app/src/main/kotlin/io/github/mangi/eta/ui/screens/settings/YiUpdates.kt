@@ -12,6 +12,8 @@ import io.github.mangi.eta.ui.components.YiPanel
 import kotlinx.coroutines.*
 import top.yukonga.miuix.kmp.basic.Text
 
+internal const val YI_QUARK = "https://pan.quark.cn/s/9705e3af06cf"
+
 internal fun validQuarkShare(value: String): Boolean = runCatching {
     val uri = java.net.URI(value)
     uri.scheme == "https" && uri.rawAuthority == "pan.quark.cn" &&
@@ -23,7 +25,9 @@ internal fun YiUpdates(close: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val prefs = remember { context.getSharedPreferences("yi_updates", 0) }
-    var link by remember { mutableStateOf(prefs.getString("share", "").orEmpty()) }
+    var savedLink by remember { mutableStateOf(prefs.getString("share", null)?.takeIf(::validQuarkShare) ?: YI_QUARK) }
+    var link by remember { mutableStateOf(savedLink) }
+    var editing by remember { mutableStateOf(false) }
     var token by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
     var checking by remember { mutableStateOf(false) }
@@ -32,6 +36,7 @@ internal fun YiUpdates(close: () -> Unit) {
             .onFailure { message = "无法打开链接，请检查浏览器设置" }
     }
     YiPanel("检查更新 · " + BuildConfig.VERSION_NAME, close) {
+        YiAction("夸克更新") { open(savedLink) }
         Text("仅检查 Eta yi。登录有权限的 GitHub 账号即可在网页查看和下载。")
         YiAction("打开 GitHub 最新发布页") { open(AppUpdateChecker.RELEASES + "/latest") }
         if (!checking) {
@@ -60,18 +65,20 @@ internal fun YiUpdates(close: () -> Unit) {
             }
         }
         if (message.isNotEmpty()) Text(message)
-        YiInput("夸克分享链接 · https://pan.quark.cn/s/…", link) { link = it.trim() }
-        YiAction(if (link.isBlank()) "清除已保存链接" else "保存并打开夸克") {
-            when {
-                link.isBlank() -> {
-                    prefs.edit().remove("share").apply()
-                    message = "已清除链接"
-                }
-                validQuarkShare(link) -> {
+        YiAction(if (editing) "取消修改" else "修改夸克链接") {
+            link = savedLink
+            editing = !editing
+        }
+        if (editing) {
+            YiInput("夸克分享链接", link) { link = it.trim() }
+            YiAction("恢复默认地址") { link = YI_QUARK }
+            YiAction("保存链接") {
+                if (validQuarkShare(link)) {
                     prefs.edit().putString("share", link).apply()
-                    open(link)
-                }
-                else -> message = "请填写完整的夸克 HTTPS 分享链接"
+                    savedLink = link
+                    message = "已保存夸克更新链接"
+                    editing = false
+                } else message = "请填写完整的夸克 HTTPS 分享链接"
             }
         }
         YiAction("关闭", close)
