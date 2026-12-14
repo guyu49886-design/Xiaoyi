@@ -33,7 +33,8 @@
     "ChatThemeBackdrop(",
     "preset.artwork",
     "ChatThemeBackdrop(bottomPadding = bottomInset, reading = true)",
-    "R.drawable.yi_avatar"
+    "R.drawable.yi_avatar",
+    "R.drawable.yi_peek"
   ],
   "app/src/main/assets/yi_base.png": [],
   "app/src/main/assets/yi_actions.png": [],
@@ -150,5 +151,9 @@
   "app/src/main/res/drawable-nodpi/yi_avatar.png": [],
   "app/src/main/kotlin/io/github/mangi/eta/ui/app/StartupSplash.kt": [
     "View.TRANSLATION_Y"
+  ],
+  "app/src/main/res/drawable-nodpi/yi_peek.png": [],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPaneChrome.kt": [
+    "R.drawable.yi_peek"
   ]
 }

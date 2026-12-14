@@ -286,7 +286,7 @@ private fun PaneBrandHeader(modifier: Modifier = Modifier) {
             contentAlignment = Alignment.Center,
         ) {
             Image(
-                painter = painterResource(R.drawable.yi_avatar),
+                painter = painterResource(R.drawable.yi_peek),
                 contentDescription = null,
                 modifier = Modifier.requiredSize(29.dp).clip(CircleShape).background(Color(0xFFE3E1FF)),
             )

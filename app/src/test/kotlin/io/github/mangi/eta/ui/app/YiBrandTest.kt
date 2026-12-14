@@ -8,6 +8,9 @@ import org.junit.Test
 class YiBrandTest {
     @Test fun portraitIsOriginalArtwork() {
         val main = File("src/main")
+        val peek = ImageIO.read(main.resolve("res/drawable-nodpi/yi_peek.png"))
+        assertEquals(peek.width, peek.height)
+        assertTrue(peek.width >= 480)
         val atlas = ImageIO.read(main.resolve("assets/yi_base.png"))
         val portrait = ImageIO.read(main.resolve("res/drawable-nodpi/yi_avatar.png"))
         assertEquals(480, portrait.width)

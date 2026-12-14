@@ -1380,7 +1380,7 @@ private fun EmptyChatState(
                     )
                 } else {
                     if (!isCompactHeight) {
-                        Image(painterResource(R.drawable.yi_avatar), contentDescription = "Eta yi",
+                        Image(painterResource(R.drawable.yi_peek), contentDescription = "Eta yi",
                             modifier = Modifier.size(64.dp).clip(CircleShape).background(Color(0xFFE3E1FF)))
                         Spacer(Modifier.height(10.dp))
                     }
