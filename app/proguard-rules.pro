@@ -80,3 +80,11 @@
 -dontwarn org.slf4j.**
 -dontwarn org.apache.logging.log4j.**
 -dontwarn org.apache.commons.logging.**
+# No Kerberos authentication in Eta yi. Only password and publickey are enabled.
+-dontwarn org.ietf.jgss.GSSContext
+-dontwarn org.ietf.jgss.GSSCredential
+-dontwarn org.ietf.jgss.GSSException
+-dontwarn org.ietf.jgss.GSSManager
+-dontwarn org.ietf.jgss.GSSName
+-dontwarn org.ietf.jgss.MessageProp
+-dontwarn org.ietf.jgss.Oid
