@@ -61,6 +61,11 @@ internal fun TerminalEntryScreen(
     consoleStore: ConsoleStore,
     onOpenEnvironment: () -> Unit,
 ) {
+    var ssh by remember { mutableStateOf(false) }
+    if (ssh) {
+        SshWorkspace { ssh = false }
+        return
+    }
     val consoleState by consoleStore.uiState.collectAsStateWithLifecycle()
     var consoleMode by rememberSaveable { mutableStateOf(true) }
     LaunchedEffect(Unit) {
@@ -68,6 +73,19 @@ internal fun TerminalEntryScreen(
         consoleStore.refreshLinuxEnvironment()
         consoleStore.probePtySupport()
     }
+    Column(Modifier.fillMaxSize()) {
+        io.github.mangi.eta.ui.components.YiAction("SSH 远程工作区") { ssh = true }
+        Box(Modifier.weight(1f)) {
+            TerminalModes(consoleState, consoleMode, consoleStore, terminalStore, onOpenEnvironment) { consoleMode = it }
+        }
+    }
+}
+
+@Composable
+private fun TerminalModes(
+    consoleState: ConsoleUiState, consoleMode: Boolean, consoleStore: ConsoleStore,
+    terminalStore: UserTerminalStore, onOpenEnvironment: () -> Unit, setMode: (Boolean) -> Unit,
+) {
     when {
         // 探测只检查随包组件，结果几乎立即返回；期间留白，避免先闪出块式终端再切换。
         consoleState.ptySupported == null -> Box(
@@ -78,14 +96,14 @@ internal fun TerminalEntryScreen(
         consoleMode && consoleState.ptySupported == true -> ConsoleScreen(
             store = consoleStore,
             terminalStore = terminalStore,
-            onExitConsole = { consoleMode = false },
+            onExitConsole = { setMode(false) },
             onOpenEnvironment = onOpenEnvironment,
         )
         else -> UserTerminalScreen(
             store = terminalStore,
             onOpenEnvironment = onOpenEnvironment,
             onOpenConsole = if (consoleState.ptySupported == true) {
-                { consoleMode = true }
+                { setMode(true) }
             } else {
                 null
             },
@@ -228,7 +246,7 @@ private val GRID_HORIZONTAL_PADDING = 8.dp
 private const val RESIZE_SETTLE_MS = 120L
 
 @Composable
-private fun ConsoleGrid(
+internal fun ConsoleGrid(
     state: ConsoleUiState,
     composing: String,
     onGridSize: (cols: Int, rows: Int) -> Unit,

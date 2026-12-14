@@ -152,6 +152,7 @@ androidComponents {
 }
 
 dependencies {
+    implementation("com.github.mwiede:jsch:2.28.9")
     coreLibraryDesugaring(libs.desugar.jdk.libs.nio)
     implementation(libs.jsoup)
     implementation(libs.commons.compress)
