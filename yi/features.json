@@ -125,7 +125,9 @@
   "app/src/main/kotlin/io/github/mangi/eta/ui/screens/terminal/SshWorkspace.kt": [
     "StrictHostKeyChecking",
     "sshFingerprint",
-    "SshGrid("
+    "SshGrid(",
+    "YiApprovalDialog",
+    "保存为工作区"
   ],
   "app/src/main/kotlin/io/github/mangi/eta/agent/browser/AgentBrowserSession.kt": [
     "fun runPageScript",
@@ -176,5 +178,19 @@
   "app/src/main/res/drawable/yi_splash.xml": [
     "@animator/yi_near",
     "@animator/yi_far"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/agent/terminal/YiRemote.kt": [
+    "pending.compareAndSet",
+    "yiRunChannel",
+    "bound:$id"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/agent/runtime/AgentRuntimeRunExecutor.kt": [
+    "yiRemote = remote"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/agent/tool/AgentLocalTools.kt": [
+    "yiRemote.execute"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/screens/terminal/WorkspaceScreen.kt": [
+    "ssh-workspaces"
   ]
 }

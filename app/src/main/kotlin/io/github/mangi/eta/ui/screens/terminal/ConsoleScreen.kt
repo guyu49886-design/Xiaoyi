@@ -74,7 +74,7 @@ internal fun TerminalEntryScreen(
         consoleStore.probePtySupport()
     }
     Column(Modifier.fillMaxSize()) {
-        io.github.mangi.eta.ui.components.YiAction("SSH 远程工作区") { ssh = true }
+        io.github.mangi.eta.ui.components.YiAction("SSH 交互终端") { ssh = true }
         Box(Modifier.weight(1f)) {
             TerminalModes(consoleState, consoleMode, consoleStore, terminalStore, onOpenEnvironment) { consoleMode = it }
         }

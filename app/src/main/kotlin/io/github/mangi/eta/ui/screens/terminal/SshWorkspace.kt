@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.unit.dp
 import com.jcraft.jsch.*
 import io.github.mangi.eta.agent.terminal.*
-import io.github.mangi.eta.ui.components.YiAction
+import io.github.mangi.eta.ui.components.*
 import io.github.mangi.eta.ui.components.YiInput
 import io.github.mangi.eta.ui.state.ConsoleFrame
 import io.github.mangi.eta.ui.state.ConsoleUiState
@@ -32,12 +32,22 @@ internal fun sshEndpoint(host: String, port: String): String? {
 }
 
 @Composable
-internal fun SshWorkspace(close: () -> Unit) {
+internal fun SshWorkspace(tasks: Boolean = false, conversation: String? = null, close: () -> Unit) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("yi_ssh", 0) }
     var host by remember { mutableStateOf(prefs.getString("host", "").orEmpty()) }
     var user by remember { mutableStateOf(prefs.getString("user", "").orEmpty()) }
     var port by remember { mutableStateOf(prefs.getString("port", "22").orEmpty()) }
+    var directory by remember { mutableStateOf(prefs.getString("directory", "/").orEmpty()) }
+    var profiles by remember { mutableStateOf(prefs.getStringSet("profiles", emptySet()).orEmpty().sorted()) }
+    val revision by YiConnections.revision.collectAsState()
+    val bound = remember(revision, conversation) { YiConnections.get(context, conversation) }
+    var retained by remember { mutableStateOf(false) }
+    fun saveProfile() {
+        val profile = org.json.JSONArray().put(user).put(host).put(port).put(directory).toString()
+        profiles = (profiles + profile).distinct().sorted()
+        prefs.edit().putStringSet("profiles", profiles.toSet()).putString("directory", directory).apply()
+    }
     var password by remember { mutableStateOf("") }
     var key by remember { mutableStateOf("") }
     var useKey by remember { mutableStateOf(false) }
@@ -57,6 +67,10 @@ internal fun SshWorkspace(close: () -> Unit) {
         val endpoint = sshEndpoint(host, port)
         if (endpoint == null || user.isBlank() || (useKey && key.isBlank())) {
             status = "请检查地址、端口、用户名和认证信息"
+            return
+        }
+        if (tasks && (conversation.isNullOrBlank() || !directory.startsWith("/") || directory.any { it.isISOControl() })) {
+            status = "请先打开已有对话，并填写服务器上的绝对目录"
             return
         }
         val trusted = prefs.getString(endpoint, null)
@@ -87,12 +101,22 @@ internal fun SshWorkspace(close: () -> Unit) {
                     }
                     session.connect(15000)
                     session.serverAliveInterval = 30000
-                    SshTerminal(session)
+                    if (tasks) {
+                        val result = yiRunChannel(session, yiRemoteCommand(directory, "pwd"), 10000) {}
+                        require(org.json.JSONObject(result).optBoolean("ok")) { "directory" }
+                        null
+                    } else SshTerminal(session)
                 }
                 prefs.edit().putString("host", host).putString("user", user).putString("port", port).apply()
                 password = ""
                 key = ""
-                terminal = remote
+                if (tasks) {
+                    saveProfile()
+                    YiConnections.bind(context, requireNotNull(conversation),
+                        YiRemote("$user@$host:$port", directory, session))
+                    retained = true
+                    close()
+                } else terminal = remote
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -103,29 +127,67 @@ internal fun SshWorkspace(close: () -> Unit) {
                         "请通过可信渠道核对 $endpoint 的主机指纹\n$seen"
                     }
                     seen != null && seen != trusted -> "主机指纹已更改，已阻止连接。请联系服务器管理员。"
+                    e.message == "directory" -> "无法进入远程目录，请核对路径和权限"
                     e is java.net.UnknownHostException -> "无法解析服务器地址"
                     else -> "连接失败，请检查网络、服务器算法和认证信息"
                 }
             } finally {
                 secret.fill(0)
                 privateKey?.fill(0)
-                if (terminal == null) withContext(NonCancellable + Dispatchers.IO) { session.disconnect() }
+                if (!retained && terminal == null) withContext(NonCancellable + Dispatchers.IO) { session.disconnect() }
                 busy = false
             }
         }
     }
-    Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(18.dp),
+    Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("SSH 远程工作区", style = MiuixTheme.textStyles.title2)
+        YiHero(if (tasks) "SSH 工作区" else "SSH 终端",
+            if (tasks) "将当前对话的终端任务交给服务器" else "交互式命令行  ·  退出即断开")
         if (!busy && pending == null) {
+            if (tasks) {
+                if (bound != null && conversation != null) {
+                    YiNote((if (bound.connected) "当前连接  " else "等待重连  ") + bound.target + "  " + bound.directory)
+                    YiAction("断开并切回内置工作区") { YiConnections.bind(context, conversation, null); close() }
+                }
+                if (profiles.isNotEmpty()) YiNote("已保存的服务器  ·  点选后填写凭据")
+                for (profile in profiles) {
+                    val p = org.json.JSONArray(profile)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f).clickable {
+                            user = p.getString(0); host = p.getString(1); port = p.getString(2)
+                            directory = p.getString(3); password = ""; key = ""; status = ""
+                        }.padding(10.dp)) {
+                            Text(p.getString(0) + "@" + p.getString(1) + ":" + p.getString(2))
+                            YiNote(p.getString(3))
+                        }
+                        YiAction("移除") {
+                            profiles = profiles - profile
+                            prefs.edit().putStringSet("profiles", profiles.toSet()).apply()
+                        }
+                    }
+                }
+                YiNote("添加工作区")
+            }
             YiInput("服务器地址", host) { host = it.trim() }
             YiInput("端口", port) { port = it.trim() }
             YiInput("用户名", user) { user = it.trim() }
-            YiAction(if (useKey) "改用密码" else "改用私钥") { useKey = !useKey; password = ""; key = "" }
+            if (tasks) {
+                YiInput("起始目录  ·  例如 /home/dev", directory) { directory = it }
+                YiAction("保存为工作区") {
+                    if (sshEndpoint(host, port) != null && user.isNotBlank() && directory.startsWith("/") &&
+                        directory.none { it.isISOControl() }) {
+                        saveProfile()
+                        status = "工作区已保存，连接后才会启用"
+                    } else status = "请核对地址、用户名、端口和绝对目录"
+                }
+            }
+            YiTabs(listOf("密码", "私钥"), if (useKey) 1 else 0) { useKey = it == 1; password = ""; key = "" }
             if (useKey) YiInput("OpenSSH / PEM 私钥", key, true, 4) { key = it }
             YiInput(if (useKey) "私钥口令（可选）" else "密码", password, true) { password = it }
-            Text("仅记住上次连接地址、用户名和已确认的指纹。退出工作区即断开。")
-            YiAction("连接服务器") { connect() }
+            YiNote(if (tasks) "请开启终端工具。绑定后仅影响本对话的新任务，逐条确认命令，输出会发送给模型。起始目录不限制账户权限。密码和私钥不保存。"
+                else "仅保存连接信息与已确认的指纹。退出终端即断开。")
+            if (tasks && conversation.isNullOrBlank()) YiNote("已可保存配置。请先打开一条已有对话，再回来绑定。")
+            else YiPrimary(if (tasks) "连接并绑定当前对话" else "连接终端") { connect() }
         }
         if (status.isNotEmpty()) Text(status)
         pending?.let { (endpoint, fingerprint) ->
@@ -136,7 +198,7 @@ internal fun SshWorkspace(close: () -> Unit) {
             }
             YiAction("取消") { pending = null; status = "" }
         }
-        YiAction("返回终端") { close() }
+        YiAction(if (tasks) "返回工作区" else "返回终端") { close() }
     }
 }
 
@@ -238,5 +300,37 @@ private fun SshGrid(remote: SshTerminal, title: String, close: () -> Unit) {
                     clip.getItemAt(0).coerceToText(context).toString(), remote.buffer.bracketedPaste))
             } },
             onToggleKeyboard = { if (visible) keyboard.hide() else keyboard.show() })
+    }
+}
+
+internal val LocalYiConversation = compositionLocalOf<String?> { null }
+
+@Composable
+internal fun YiRemoteStatus() {
+    val context = LocalContext.current
+    val revision by YiConnections.revision.collectAsState()
+    val id = LocalYiConversation.current
+    val remote = remember(revision, id) { YiConnections.get(context, id) } ?: return
+    var online by remember(remote) { mutableStateOf(remote.connected) }
+    LaunchedEffect(remote) {
+        while (online) { delay(3000); online = remote.connected }
+    }
+    YiNote(if (online) "SSH  ·  " + remote.target + "   " + remote.directory else "SSH 已离线  ·  请到工作区重连或切回本地")
+}
+
+@Composable
+internal fun YiApprovalDialog() {
+    val request by YiConnections.pending.collectAsState()
+    request?.let { item ->
+        key(item) {
+            YiPanel("确认远程命令", { item.answer.offer(false) }) {
+                YiHero(item.target, "仅授权本条命令  ·  输出将返回模型")
+                androidx.compose.foundation.text.selection.SelectionContainer {
+                    Text(item.script, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
+                }
+                YiAction("拒绝执行") { item.answer.offer(false) }
+                YiPrimary("在这台服务器上执行") { item.answer.offer(true) }
+            }
+        }
     }
 }

@@ -103,6 +103,7 @@ internal class AgentLocalTools(
     browserSession: AgentBrowserSession? = null,
     browserSessionProvider: (() -> AgentBrowserSession)? = null,
     terminalExecutionContextOverride: TerminalExecutionContext? = null,
+    private val yiRemote: io.github.mangi.eta.agent.terminal.YiRemote? = null,
 ) : AgentModelClient.ToolExecutor, AutoCloseable {
 
     private val closed = AtomicBoolean(false)
@@ -257,6 +258,10 @@ internal class AgentLocalTools(
                     )
                 }
             }
+            if (yiRemote != null && (effectiveName in AgentFileToolCatalog.names ||
+                    effectiveName == "read_image" || AgentToolRequirements.requiresGuiControl(effectiveName))) {
+                return@runCatching textResult(errorResult("SSH_WORKSPACE", "远程任务请使用 terminal exec，手机文件和界面操作已暂停"))
+            }
             when (effectiveName) {
                 "get_current_context" -> textResult(DeviceContextTool.current(context))
                 "search_apps" -> textResult(appLaunchTools.searchApps(args))
@@ -310,7 +315,12 @@ internal class AgentLocalTools(
                 "read_image" -> fileVisionTool { imageTools.readImage(args) }
                 in AgentTerminalToolCatalog.names -> textResult(
                     terminalTool {
-                        if (effectiveName == "terminal" && args.optString("action").equals("check_root", ignoreCase = true)) {
+                        if (yiRemote != null) {
+                            yiRemote.execute(effectiveName, args) {
+                                checkCancellation()
+                                check(terminalToolsEnabled())
+                            }
+                        } else if (effectiveName == "terminal" && args.optString("action").equals("check_root", ignoreCase = true)) {
                             checkRoot()
                         } else {
                             terminalController.executeTool(effectiveName, args)

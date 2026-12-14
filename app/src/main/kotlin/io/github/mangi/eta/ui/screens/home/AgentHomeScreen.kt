@@ -60,6 +60,7 @@ internal fun AgentHomeScreen(
                 extractCompactionHistoryIndex(state.history)
             }
             CompositionLocalProvider(
+                io.github.mangi.eta.ui.screens.terminal.LocalYiConversation provides conversationKey,
                 LocalRoleplayChat provides state.roleplayChatUi(),
                 LocalAgentBrowserSession provides browser,
                 LocalCompactionHistorySummaries provides compactionHistorySummaries,

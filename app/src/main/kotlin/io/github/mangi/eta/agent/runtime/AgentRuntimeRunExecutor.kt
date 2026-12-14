@@ -142,6 +142,7 @@ internal class AgentRuntimeRunExecutor(
                 ?.let(ScheduledTaskRunContext::fromAdapterPayload)
             val conversationId = uiPayload?.conversationId
                 ?.takeIf { it.isNotBlank() }
+            val remote = io.github.mangi.eta.agent.terminal.YiConnections.get(appContext, conversationId)
             memoryConversationId = conversationId
             val roleplayContext = conversationId?.let { id ->
                 runBlocking { RoleplayRunContext.resolve(appContext, id, contextWindow, memoryEnabled) }
@@ -293,6 +294,7 @@ internal class AgentRuntimeRunExecutor(
                 pendingSkillConflict = pendingSkillConflict,
                 virtualDisplayEnabled = { currentPermissions().virtualDisplay },
                 terminalExecutionContextOverride = effectiveTerminalContext,
+                yiRemote = remote,
             )
 
             val executor = createLocalTools(
@@ -384,6 +386,7 @@ internal class AgentRuntimeRunExecutor(
                 }
             val deviceProfile = AgentDeviceProfile.current()
             val extraSystemContext = listOfNotNull(
+                remote?.let { "当前对话绑定 SSH 工作区。所有终端操作仅使用 terminal 的 exec，命令在用户指定的远程目录执行，每条需用户确认，独立 shell。使用相对路径，不传 cwd。文件读写用远程命令，不使用手机文件工具、设备操作或其他工具替代。若拒绝或断线应停止并告知用户。" },
                 projectContext?.buildSystemGuidance()?.takeIf { it.isNotBlank() },
                 scheduledRunContext?.buildSystemGuidance()?.takeIf { it.isNotBlank() },
             ).joinToString("\n\n")

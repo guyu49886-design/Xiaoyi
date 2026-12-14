@@ -283,6 +283,7 @@ fun AgentAppRoot(
     val appViewModel = viewModel<AgentAppViewModel>(factory = AgentAppViewModel.Factory)
     val agentState = appViewModel.state
     io.github.mangi.eta.ui.screens.settings.YiReleaseReminder()
+    io.github.mangi.eta.ui.screens.terminal.YiApprovalDialog()
     val skills = appViewModel.skills
     val memory = appViewModel.memory
     val permissionHealth = appViewModel.permissionHealth
@@ -1250,7 +1251,7 @@ fun AgentAppRoot(
                         }
                     }
                     entry<AppRoute.Workspace>(swipeDismiss = activeSwipeDismiss) {
-                        WorkspaceScreen(onBack = ::popRoute)
+                        WorkspaceScreen(onBack = ::popRoute, conversation = agentState.conversationPaneState.selectedConversationId)
                     }
                     entry<AppRoute.Settings>(swipeDismiss = settingsEntrySwipeDismiss) {
                         // 待设置页退栈转场彻底卸载后再清空右栏栈，避免滑出动画期间闪回占位态。

@@ -51,7 +51,12 @@ import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
-internal fun WorkspaceScreen(onBack: () -> Unit) {
+internal fun WorkspaceScreen(onBack: () -> Unit, conversation: String? = null) {
+    var ssh by remember { mutableStateOf(false) }
+    if (ssh) {
+        SshWorkspace(tasks = true, conversation = conversation) { ssh = false }
+        return
+    }
     val context = LocalContext.current
     val resources = LocalResources.current
     val store = remember(context.applicationContext) { WorkspaceFileStore(context) }
@@ -136,6 +141,15 @@ internal fun WorkspaceScreen(onBack: () -> Unit) {
         title = stringResource(R.string.capability_workspace),
         onBack = onBack,
     ) {
+        item(key = "ssh-workspaces") {
+            Card(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                ArrowPreference(title = "SSH 工作区", summary = "添加服务器、绑定当前对话或切回本地",
+                    onClick = { ssh = true })
+                androidx.compose.runtime.CompositionLocalProvider(LocalYiConversation provides conversation) {
+                    Box(Modifier.padding(horizontal = 18.dp)) { YiRemoteStatus() }
+                }
+            }
+        }
         item(key = "workspace-info") {
             Card(
                 modifier = Modifier

@@ -346,6 +346,7 @@ internal fun AgentChatInputBar(
             animationSpec = tween(durationMillis = 160),
             label = "input_container_border_width",
         )
+        io.github.mangi.eta.ui.screens.terminal.YiRemoteStatus()
         io.github.mangi.eta.ui.components.yi.YiRail(isStreaming, input.isNotBlank(), isCompacting)
         val inputShape = remember { GlassShape(24.dp) }
         val scene = io.github.mangi.eta.ui.app.activeScene
