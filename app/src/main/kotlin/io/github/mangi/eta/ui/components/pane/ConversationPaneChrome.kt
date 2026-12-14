@@ -288,7 +288,7 @@ private fun PaneBrandHeader(modifier: Modifier = Modifier) {
             Image(
                 painter = painterResource(R.drawable.yi_avatar),
                 contentDescription = null,
-                modifier = Modifier.requiredSize(29.dp),
+                modifier = Modifier.requiredSize(29.dp).clip(CircleShape).background(Color(0xFFE3E1FF)),
             )
         }
         Spacer(Modifier.width(8.dp))

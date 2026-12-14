@@ -16,8 +16,8 @@ import java.time.Duration
 import java.time.Instant
 
 internal const val SPLASH_MAX_REMAINING_WAIT_MS = 600L
-private const val SPLASH_EXIT_FADE_DURATION_MS = 160L
-private const val SPLASH_EXIT_ICON_END_SCALE = 1.05f
+private const val SPLASH_EXIT_FADE_DURATION_MS = 280L
+private const val SPLASH_EXIT_ICON_END_SCALE = 1.08f
 
 internal fun ComponentActivity.installStartupSplash(
     isContentReady: () -> Boolean,
@@ -79,6 +79,10 @@ private class StartupSplash(
             AnimatorSet().apply {
                 playTogether(
                     fadeOut,
+                    ObjectAnimator.ofFloat(iconView, View.TRANSLATION_Y, 0f, -12f * iconView.resources.displayMetrics.density).apply {
+                        duration = SPLASH_EXIT_FADE_DURATION_MS
+                        this.interpolator = interpolator
+                    },
                     ObjectAnimator.ofFloat(iconView, View.SCALE_X, 1f, SPLASH_EXIT_ICON_END_SCALE).apply {
                         duration = SPLASH_EXIT_FADE_DURATION_MS
                         this.interpolator = interpolator
@@ -92,7 +96,7 @@ private class StartupSplash(
         } else {
             fadeOut
         }
-        // 等眨眼 AVD 剩余部分自然播完再淡出，既不阻塞首帧绘制也不腰斩眼部动效。
+        // 原画随系统启动图标轻轻上浮并淡出，不额外等待。
         animator.startDelay = remainingMs
         animator.addListener(
             object : AnimatorListenerAdapter() {

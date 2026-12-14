@@ -1,18 +1,22 @@
 package io.github.mangi.eta.ui.app
 
 import java.io.File
+import javax.imageio.ImageIO
 import org.junit.Assert.*
 import org.junit.Test
 
 class YiBrandTest {
-    @Test fun animatedGroupsExist() {
-        val res = File("src/main/res")
-        val vector = res.resolve("drawable/ic_splash_mascot.xml").readText()
-        val animation = res.resolve("drawable/avd_splash_mascot.xml").readText()
-        for (name in listOf("left_eye_blink", "right_eye_blink", "hover", "spark")) {
-            assertTrue(vector.contains(name))
-            assertTrue(animation.contains(name))
+    @Test fun portraitIsOriginalArtwork() {
+        val main = File("src/main")
+        val atlas = ImageIO.read(main.resolve("assets/yi_base.png"))
+        val portrait = ImageIO.read(main.resolve("res/drawable-nodpi/yi_avatar.png"))
+        assertEquals(480, portrait.width)
+        assertEquals(480, portrait.height)
+        assertArrayEquals(atlas.getRGB(80, 0, 480, 480, null, 0, 480),
+            portrait.getRGB(0, 0, 480, 480, null, 0, 480))
+        assertTrue(main.resolve("res/drawable/ic_launcher_foreground.xml").readText().contains("@drawable/yi_avatar"))
+        for (folder in listOf("values", "values-night")) {
+            assertTrue(main.resolve("res/$folder/styles.xml").readText().contains("@mipmap/ic_launcher"))
         }
-        assertTrue(res.resolve("drawable/yi_avatar.xml").isFile)
     }
 }
