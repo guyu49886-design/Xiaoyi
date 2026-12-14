@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="session_manager_title">對話管理</string>
+    <string name="session_manager_search">搜尋標題、ID、標籤或備註</string>
+    <string name="session_manager_all">全部</string>
+    <string name="session_manager_favorites">收藏</string>
+    <string name="session_manager_review_filter">待回看</string>
+    <string name="session_manager_priority">優先級</string>
+    <string name="session_manager_recent">最近更新</string>
+    <string name="session_manager_sort_title">標題</string>
+    <string name="session_manager_favorite">收藏</string>
+    <string name="session_manager_review">待回看</string>
+    <string name="session_manager_tags">標籤（逗號分隔，最多 20 個，每個最多 32 字元）</string>
+    <string name="session_manager_note">備註（最多 2000 字元）</string>
+    <string name="session_manager_none">無</string>
+    <string name="session_manager_low">低</string>
+    <string name="session_manager_medium">中</string>
+    <string name="session_manager_high">高</string>
+    <string name="session_manager_save">儲存</string>
+    <string name="session_manager_cancel">取消</string>
+    <string name="session_manager_close">關閉</string>
+    <string name="session_manager_open">開啟對話</string>
+    <string name="session_manager_tags_invalid">標籤數量過多或標籤過長</string>
+    <string name="session_manager_save_failed">儲存失敗，請重試。</string>
+    <string name="session_manager_empty">沒有符合的對話</string>
+    <string name="session_manager_edit">編輯標記</string>
+</resources>

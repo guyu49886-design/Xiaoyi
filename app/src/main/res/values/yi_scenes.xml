@@ -1,0 +1,12 @@
+<resources>
+    <string name="scene_gpt">GPT · 镜湖蔷薇</string>
+    <string name="scene_claude">Claude · 秋日手札</string>
+    <string name="scene_gemini">Gemini · 双月凌空</string>
+    <string name="scene_grok">Grok · 暮金王座</string>
+    <string name="scene_deepseek">DeepSeek · 逐鲸入海</string>
+    <string name="scene_glm">GLM · 藏书鸦影</string>
+    <string name="scene_qwen">Qwen · 青花扇舞</string>
+    <string name="scene_kimi">Kimi · 眠月花庭</string>
+    <string name="scene_wenxin">文心一言 · 松泉听琴</string>
+    <string name="scene_yi">小伊 · 星海来信</string>
+</resources>

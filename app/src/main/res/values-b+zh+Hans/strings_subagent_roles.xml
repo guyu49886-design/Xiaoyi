@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="subagent_roles_title">任务角色</string>
+    <string name="subagent_roles_hint">Eta 可以把新建的独立任务交给已启用的角色。页面顶部的总开关控制所有子智能体任务。</string>
+    <string name="subagent_role_disabled_summary">已暂停派发 · %1$s</string>
+    <string name="subagent_role_name">角色名称</string>
+    <string name="subagent_role_mission">使命摘要</string>
+    <string name="subagent_role_routing">允许参与路由</string>
+    <string name="subagent_role_routing_hint">关闭后，新任务不会派发给这个角色。</string>
+    <string name="subagent_role_mode">执行模式</string>
+    <string name="subagent_role_mode_readonly">只读</string>
+    <string name="subagent_role_mode_execute">使用已启用的工具执行</string>
+    <string name="subagent_role_inherit_default">跟随子智能体默认</string>
+    <string name="subagent_role_model_preferred">偏好模型</string>
+    <string name="subagent_role_model_unavailable">所选模型不可用</string>
+    <string name="subagent_role_model_hint">偏好模型不可用时，自动使用子智能体默认模型。</string>
+    <string name="subagent_role_length_hint">名称最多 %1$d 个字符，使命摘要最多 %2$d 个字符。</string>
+    <string name="subagent_role_reset">恢复角色默认设置</string>
+    <string name="subagent_role_save_failed">角色保存失败，请重试。</string>
+    <string name="subagent_role_design">设计师</string>
+    <string name="subagent_role_design_mission">梳理交互流程、无障碍需求和视觉方向。</string>
+    <string name="subagent_role_product">产品经理</string>
+    <string name="subagent_role_product_mission">厘清范围、优先级、验收标准和交接。</string>
+    <string name="subagent_role_development">开发工程师</string>
+    <string name="subagent_role_development_mission">实现所需变更并验证结果。</string>
+    <string name="subagent_role_research">研究员</string>
+    <string name="subagent_role_research_mission">查证事实、比较方案并注明证据。</string>
+    <string name="subagent_role_operations">运维</string>
+    <string name="subagent_role_operations_mission">检查服务状态、运行配置和诊断信息。</string>
+    <string name="subagent_role_planning">规划师</string>
+    <string name="subagent_role_planning_mission">把工作拆成可执行的步骤，明确依赖关系。</string>
+    <string name="subagent_role_review">评估员</string>
+    <string name="subagent_role_review_mission">按验收标准检查交付物并报告差距。</string>
+</resources>

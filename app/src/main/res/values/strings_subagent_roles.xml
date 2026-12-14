@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="subagent_roles_title">Task roles</string>
+    <string name="subagent_roles_hint">Eta can delegate new independent tasks to enabled roles. The switch at the top of this page controls all subagent tasks.</string>
+    <string name="subagent_role_disabled_summary">Dispatch disabled · %1$s</string>
+    <string name="subagent_role_name">Role name</string>
+    <string name="subagent_role_mission">Mission summary</string>
+    <string name="subagent_role_routing">Allow task dispatch</string>
+    <string name="subagent_role_routing_hint">Turning this off stops new assignments to this role.</string>
+    <string name="subagent_role_mode">Execution mode</string>
+    <string name="subagent_role_mode_readonly">Read-only</string>
+    <string name="subagent_role_mode_execute">Execute with available tools</string>
+    <string name="subagent_role_inherit_default">Follow subagent default</string>
+    <string name="subagent_role_model_preferred">Preferred model</string>
+    <string name="subagent_role_model_unavailable">Model unavailable</string>
+    <string name="subagent_role_model_hint">If the preferred model is unavailable, Eta uses the subagent default.</string>
+    <string name="subagent_role_length_hint">Use up to %1$d characters for the name and %2$d for the mission.</string>
+    <string name="subagent_role_reset">Restore role defaults</string>
+    <string name="subagent_role_save_failed">Could not save the role. Try again.</string>
+    <string name="subagent_role_design">Designer</string>
+    <string name="subagent_role_design_mission">Work through interactions, accessibility, and the visual direction.</string>
+    <string name="subagent_role_product">Product manager</string>
+    <string name="subagent_role_product_mission">Define scope, priorities, acceptance criteria, and handoffs.</string>
+    <string name="subagent_role_development">Developer</string>
+    <string name="subagent_role_development_mission">Implement the requested change and verify the result.</string>
+    <string name="subagent_role_research">Researcher</string>
+    <string name="subagent_role_research_mission">Investigate facts, compare options, and cite evidence.</string>
+    <string name="subagent_role_operations">Operations</string>
+    <string name="subagent_role_operations_mission">Inspect service health, configurations, and diagnostics.</string>
+    <string name="subagent_role_planning">Planner</string>
+    <string name="subagent_role_planning_mission">Break work into actionable steps and identify dependencies.</string>
+    <string name="subagent_role_review">Reviewer</string>
+    <string name="subagent_role_review_mission">Check the deliverable against the acceptance criteria and report gaps.</string>
+</resources>

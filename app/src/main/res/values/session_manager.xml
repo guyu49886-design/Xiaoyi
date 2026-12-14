@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="session_manager_title">Session manager</string>
+    <string name="session_manager_search">Search titles, IDs, tags or notes</string>
+    <string name="session_manager_all">All</string>
+    <string name="session_manager_favorites">Favorites</string>
+    <string name="session_manager_review_filter">Review later</string>
+    <string name="session_manager_priority">Priority</string>
+    <string name="session_manager_recent">Recent</string>
+    <string name="session_manager_sort_title">Title</string>
+    <string name="session_manager_favorite">Favorite</string>
+    <string name="session_manager_review">Review later</string>
+    <string name="session_manager_tags">Tags (comma-separated; 20 max, 32 characters each)</string>
+    <string name="session_manager_note">Note (2000 characters max)</string>
+    <string name="session_manager_none">None</string>
+    <string name="session_manager_low">Low</string>
+    <string name="session_manager_medium">Medium</string>
+    <string name="session_manager_high">High</string>
+    <string name="session_manager_save">Save</string>
+    <string name="session_manager_cancel">Cancel</string>
+    <string name="session_manager_close">Close</string>
+    <string name="session_manager_open">Open conversation</string>
+    <string name="session_manager_tags_invalid">Too many tags, or a tag is too long</string>
+    <string name="session_manager_save_failed">Could not save. Please try again.</string>
+    <string name="session_manager_empty">No matching conversations</string>
+    <string name="session_manager_edit">Edit marks</string>
+</resources>

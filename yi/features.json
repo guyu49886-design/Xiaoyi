@@ -1,0 +1,119 @@
+{
+  "app/build.gradle.kts": [
+    "applicationId = \"app.xiaoyi.etayi\""
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/agent/runtime/ipc/AgentRuntimeWire.kt": [
+    "MODULE_PACKAGE = io.github.mangi.eta.BuildConfig.APPLICATION_ID",
+    "ComponentName(MODULE_PACKAGE, SERVICE_CLASS)"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatInputBar.kt": [
+    "YiRail("
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPanePanel.kt": [
+    "YiSpace",
+    "ConversationManagerDialog(",
+    "SceneBanner("
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/components/yi/Yi.kt": [
+    "eta_yi_v1",
+    "currentRuntimeConfig()",
+    "historyWindow(",
+    "memory",
+    "SceneSky("
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/components/yi/YiActions.kt": [
+    "internal val poses",
+    "internal val acts"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatFileAttachments.kt": [
+    "ActivityResultContracts.OpenMultipleDocuments()",
+    "photoPicker.launch(arrayOf(\"image/*\"))"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatBody.kt": [
+    "ChatThemeBackdrop(",
+    "preset.artwork",
+    "ChatThemeBackdrop(bottomPadding = bottomInset, reading = true)"
+  ],
+  "app/src/main/assets/yi_base.png": [],
+  "app/src/main/assets/yi_actions.png": [],
+  "app/src/main/assets/yi_food.png": [],
+  "app/src/main/assets/yi_trip.png": [],
+  "app/src/main/assets/yi_play.png": [],
+  "app/src/main/assets/yi_heart.png": [],
+  "app/src/main/res/drawable-nodpi/scene_gpt.webp": [],
+  "app/src/main/res/drawable-nodpi/scene_claude.webp": [],
+  "app/src/main/res/drawable-nodpi/scene_gemini.webp": [],
+  "app/src/main/res/drawable-nodpi/scene_grok.webp": [],
+  "app/src/main/res/drawable-nodpi/scene_deepseek.webp": [],
+  "app/src/main/res/drawable-nodpi/scene_glm.webp": [],
+  "app/src/main/res/drawable-nodpi/scene_qwen.webp": [],
+  "app/src/main/res/drawable-nodpi/scene_kimi.webp": [],
+  "app/src/main/res/drawable-nodpi/scene_wenxin.webp": [],
+  "app/src/main/res/drawable-nodpi/scene_yi.webp": [],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/app/EtaThemePresets.kt": [
+    "R.drawable.scene_gpt",
+    "R.drawable.scene_claude",
+    "R.drawable.scene_gemini",
+    "R.drawable.scene_grok",
+    "R.drawable.scene_deepseek",
+    "R.drawable.scene_glm",
+    "R.drawable.scene_qwen",
+    "R.drawable.scene_kimi",
+    "R.drawable.scene_wenxin",
+    "R.drawable.scene_yi"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/data/model/AppearanceSettings.kt": [
+    "\"scene_gpt\"",
+    "\"scene_claude\"",
+    "\"scene_gemini\"",
+    "\"scene_grok\"",
+    "\"scene_deepseek\"",
+    "\"scene_glm\"",
+    "\"scene_qwen\"",
+    "\"scene_kimi\"",
+    "\"scene_wenxin\"",
+    "\"scene_yi\""
+  ],
+  "app/src/test/kotlin/io/github/mangi/eta/ui/components/yi/YiTest.kt": [
+    "assertEquals(500,acts.size)"
+  ],
+  "app/src/test/kotlin/io/github/mangi/eta/ui/app/YiIntegrationTest.kt": [
+    "runtimeBindsToCurrentApplication",
+    "sceneArtworkAndDarkLightPairs"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/app/Scene.kt": [
+    "fun SceneSky",
+    "fun SceneBanner"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/app/AgentAppTheme.kt": [
+    "preset.previewAccent",
+    "secondaryContainerVariant = lerp"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/SettingsScreen.kt": [
+    "SceneBanner("
+  ],
+  "app/src/main/res/values/yi_scenes.xml": [
+    "小伊 · 星海来信"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/agent/terminal/linux/EnvironmentCatalog.kt": [
+    "EnvironmentCatalog",
+    "ETA_SCAN_DONE",
+    "git-lfs",
+    "python3-openpyxl"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/screens/terminal/LinuxEnvironmentScreen.kt": [
+    "EnvironmentGroup",
+    "EnvironmentCatalog.scan",
+    "installKit("
+  ],
+  "app/src/main/AndroidManifest.xml": [
+    "${applicationId}.permission.CONTROL_ACCESSIBILITY_PROTECTION",
+    "${applicationId}.accessibility.health"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/agent/terminal/TerminalRuntime.kt": [
+    "/data/local/tmp/eta-yi"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/agent/mcp/server/McpServerHostSettings.kt": [
+    "DEFAULT_PORT = 8791"
+  ]
+}

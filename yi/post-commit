@@ -1,0 +1,50 @@
+#!/bin/sh
+set -eu
+# Runs on each committed source change. Never read the working tree or application data.
+cd "$(git rev-parse --show-toplevel)"
+ref=${1:-HEAD}
+id=$(git rev-parse --verify "$ref^{commit}")
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) root="$(dirname "$PWD")/备份/电脑" ;;
+  *) root="/workspace/eta-work/etayi-sync" ;;
+esac
+mkdir -p "$root"
+base="$root/$id"
+if [ -e "$base.ready" ]; then exit 0; fi
+umask 022
+if git ls-tree -r --name-only "$id" | grep -Ei '(^|/)(local\.properties|keystore\.properties|\.env(\..*)?|[^/]*\.(jks|keystore|p12|pem|key|db|sqlite))$' >/dev/null; then
+  echo 'Eta: sensitive file name detected. Inspect tracked files before archiving.' >&2
+  exit 1
+fi
+parent=$(git rev-parse --verify "$id^" 2>/dev/null || echo '')
+subject=$(git log -1 --format=%s "$id")
+when=$(git log -1 --format=%cI "$id")
+files=$(git -c core.quotePath=false diff-tree --root --no-commit-id --name-only -r -m "$id" | sort -u)
+category=""
+case "$subject" in
+  *'['*']'*) category=$(printf '%s' "$subject" | cut -d'[' -f2 | cut -d']' -f1);;
+  *) case "$subject" in
+      feat*|新增*) category=新增功能;; fix*|修复*) category=修复;; test*) category=回归测试;;
+      Merge*|合入*) category=上游合并;; *) category=项目维护;; esac;;
+esac
+for pair in '场景主题:Scene|Theme|scene_|Appearance' '小伊空间:/yi/|yi_.*png' '主聊天:AgentChat|AgentRuntime|ChatMessage' '导航设置:SettingsScreen|ConversationPane' '模型接口:Provider|RuntimeConfig' '测试:/test/' '构建升级:gradle|yi.py|features.json|hooks'; do
+  if printf '%s\n' "$files" | grep -Eq "${pair#*:}"; then category="$category / ${pair%%:*}"; fi
+done
+git archive --format=tar.gz -o "$base.tar.gz" "$id"
+if [ -n "$parent" ]; then
+  git diff --binary "$parent" "$id" > "$base.patch"
+else
+  git diff-tree --root --binary -p "$id" > "$base.patch"
+fi
+{
+  printf '# %s\n\n' "$subject"
+  printf '类型　%s\n\n时间　%s\n\n提交　%s\n\n基线　%s\n\n' "$category" "$when" "$id" "$parent"
+  printf '## 变更文件\n\n'
+  printf '%s\n' "$files" | sed 's/^/- /'
+} > "$base.md"
+(cd "$root"; sha256sum "$id.tar.gz" "$id.patch" "$id.md" > "$id.tmp"; mv "$id.tmp" "$id.ready")
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) powershell.exe -NoProfile -NonInteractive -File ../工具/Index.ps1 ;;
+esac
+echo "Eta archived $id"
+

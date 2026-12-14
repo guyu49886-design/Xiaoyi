@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="session_manager_title">会话管理</string>
+    <string name="session_manager_search">搜索标题、ID、标签或备注</string>
+    <string name="session_manager_all">全部</string>
+    <string name="session_manager_favorites">收藏</string>
+    <string name="session_manager_review_filter">待回看</string>
+    <string name="session_manager_priority">优先级</string>
+    <string name="session_manager_recent">最近更新</string>
+    <string name="session_manager_sort_title">标题</string>
+    <string name="session_manager_favorite">收藏</string>
+    <string name="session_manager_review">待回看</string>
+    <string name="session_manager_tags">标签（逗号分隔，最多 20 个，每个最多 32 字符）</string>
+    <string name="session_manager_note">备注（最多 2000 字符）</string>
+    <string name="session_manager_none">无</string>
+    <string name="session_manager_low">低</string>
+    <string name="session_manager_medium">中</string>
+    <string name="session_manager_high">高</string>
+    <string name="session_manager_save">保存</string>
+    <string name="session_manager_cancel">取消</string>
+    <string name="session_manager_close">关闭</string>
+    <string name="session_manager_open">打开会话</string>
+    <string name="session_manager_tags_invalid">标签数量过多或标签过长</string>
+    <string name="session_manager_save_failed">保存失败，请重试。</string>
+    <string name="session_manager_empty">没有匹配的会话</string>
+    <string name="session_manager_edit">编辑标记</string>
+</resources>
