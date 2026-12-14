@@ -1,4 +1,4 @@
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:inset="16.6667%">
-    <bitmap android:src="@drawable/yi_avatar" android:gravity="fill" android:filter="true"/>
+    <bitmap android:src="@drawable/yi_peek" android:gravity="fill" android:filter="true"/>
 </inset>

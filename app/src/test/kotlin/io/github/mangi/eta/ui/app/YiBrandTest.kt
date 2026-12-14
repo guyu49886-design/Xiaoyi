@@ -17,9 +17,14 @@ class YiBrandTest {
         assertEquals(480, portrait.height)
         assertArrayEquals(atlas.getRGB(80, 0, 480, 480, null, 0, 480),
             portrait.getRGB(0, 0, 480, 480, null, 0, 480))
-        assertTrue(main.resolve("res/drawable/ic_launcher_foreground.xml").readText().contains("@drawable/yi_avatar"))
+        assertTrue(main.resolve("res/drawable/ic_launcher_foreground.xml").readText().contains("@drawable/yi_peek"))
+        for (eye in listOf("near", "far")) {
+            val xml = main.resolve("res/animator/yi_$eye.xml").readText()
+            val durations = Regex("duration=\"([0-9]+)\"").findAll(xml)
+            assertEquals(600, durations.sumOf { it.groupValues[1].toInt() })
+        }
         for (folder in listOf("values", "values-night")) {
-            assertTrue(main.resolve("res/$folder/styles.xml").readText().contains("@mipmap/ic_launcher"))
+            assertTrue(main.resolve("res/$folder/styles.xml").readText().contains("@drawable/yi_splash"))
         }
     }
 }

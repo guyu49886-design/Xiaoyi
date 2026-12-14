@@ -152,7 +152,7 @@
     "YiReleaseReminder"
   ],
   "app/src/main/res/drawable/ic_launcher_foreground.xml": [
-    "@drawable/yi_avatar"
+    "@drawable/yi_peek"
   ],
   "app/src/main/res/drawable-nodpi/yi_avatar.png": [],
   "app/src/main/kotlin/io/github/mangi/eta/ui/app/StartupSplash.kt": [
@@ -166,5 +166,15 @@
     "YiHero",
     "YiTabs",
     "YiPrimary"
+  ],
+  "app/src/main/res/animator/yi_near.xml": [
+    "scaleY"
+  ],
+  "app/src/main/res/animator/yi_far.xml": [
+    "scaleY"
+  ],
+  "app/src/main/res/drawable/yi_splash.xml": [
+    "@animator/yi_near",
+    "@animator/yi_far"
   ]
 }

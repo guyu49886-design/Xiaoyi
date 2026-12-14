@@ -1,0 +1,4 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/yi_mascot">
+    <target android:name="near" android:animation="@animator/yi_near"/>
+    <target android:name="far" android:animation="@animator/yi_far"/>
+</animated-vector>
