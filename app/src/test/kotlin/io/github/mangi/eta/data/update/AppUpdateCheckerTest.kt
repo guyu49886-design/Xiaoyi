@@ -5,6 +5,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AppUpdateCheckerTest {
+    @Test fun ignoreOnlyOneStableVersion() {
+        assertFalse(AppUpdateChecker.shouldPrompt("4.0.6", "4.0.5", "4.0.6"))
+        assertTrue(AppUpdateChecker.shouldPrompt("4.0.7", "4.0.5", "4.0.6"))
+        assertFalse(AppUpdateChecker.shouldPrompt("4.0.4", "4.0.5", null))
+        assertTrue(AppUpdateChecker.stableVersion("v4.0.6\n") == "4.0.6")
+        for (value in listOf("4.0.6-rc1", "404", "<html>", "4.0.6/")) {
+            assertTrue(runCatching { AppUpdateChecker.stableVersion(value) }.isFailure)
+        }
+    }
+
 
     @Test
     fun newerPatchVersionIsNewer() {

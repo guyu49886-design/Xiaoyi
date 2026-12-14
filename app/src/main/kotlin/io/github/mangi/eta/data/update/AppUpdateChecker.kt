@@ -23,6 +23,27 @@ internal data class AppLatestRelease(
  */
 internal object AppUpdateChecker {
 
+    fun stableVersion(raw: String): String {
+        val version = raw.trim().removePrefix("v")
+        if (!version.matches(Regex("[0-9]{1,8}[.][0-9]{1,8}[.][0-9]{1,8}"))) throw IOException("无效版本号")
+        return version
+    }
+
+    fun shouldPrompt(version: String, current: String, ignored: String?) =
+        isNewer(version, current) && ignored != version
+
+    fun fetchIndex(): String {
+        val request = Request.Builder()
+            .url("https://raw.githubusercontent.com/guyu49886-design/Xiaoyi-Updates/main/version.txt")
+            .header("User-Agent", USER_AGENT).build()
+        return client.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) throw IOException("HTTP " + response.code)
+            val input = response.body.source()
+            if (input.request(64)) throw IOException("版本信息过长")
+            stableVersion(input.readUtf8())
+        }
+    }
+
     fun fetchLatest(token: String): AppLatestRelease {
         val request = Request.Builder()
             .url(LATEST_RELEASE_URL)
