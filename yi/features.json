@@ -33,7 +33,6 @@
     "ChatThemeBackdrop(",
     "preset.artwork",
     "ChatThemeBackdrop(bottomPadding = bottomInset, reading = true)",
-    "R.drawable.yi_avatar",
     "R.drawable.yi_peek"
   ],
   "app/src/main/assets/yi_base.png": [],
