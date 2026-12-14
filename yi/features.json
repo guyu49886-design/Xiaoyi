@@ -90,7 +90,8 @@
     "secondaryContainerVariant = lerp"
   ],
   "app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/SettingsScreen.kt": [
-    "SceneBanner("
+    "SceneBanner(",
+    "YiUpdates {"
   ],
   "app/src/main/res/values/yi_scenes.xml": [
     "小伊 · 星海来信"
@@ -132,5 +133,13 @@
   "app/src/main/kotlin/io/github/mangi/eta/ui/screens/browser/BrowserTools.kt": [
     "document.documentElement",
     "performance.getEntriesByType"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/data/update/AppUpdateChecker.kt": [
+    "guyu49886-design/Xiaoyi/releases/latest",
+    "followRedirects(false)"
+  ],
+  "app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/YiUpdates.kt": [
+    "validQuarkShare",
+    "AppUpdateChecker.fetchLatest"
   ]
 }

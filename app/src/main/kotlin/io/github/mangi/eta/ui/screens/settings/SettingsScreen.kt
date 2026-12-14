@@ -113,6 +113,8 @@ private fun SettingsPageContent(
     val accessibilityProtectionEnabled = systemStatus.accessibilityProtectionEnabled
     var accessibilityProtectionPending by remember { mutableStateOf(false) }
 
+    var showYiUpdates by remember { mutableStateOf(false) }
+    if (showYiUpdates) YiUpdates { showYiUpdates = false }
     val appVersionSummary = "Eta yi · ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
 
     // Provider / Model 选中状态展示
@@ -637,6 +639,11 @@ private fun SettingsPageContent(
                 BasicComponent(
                     title = stringResource(R.string.ui_about_version_title),
                     summary = appVersionSummary,
+                )
+                BasicComponent(
+                    title = "检查更新",
+                    summary = "Eta yi · GitHub 私有发布页 / 夸克网盘",
+                    onClick = { showYiUpdates = true },
                 )
                 BasicComponent(
                     title = "独立共存版",

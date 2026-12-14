@@ -23,11 +23,12 @@ internal data class AppLatestRelease(
  */
 internal object AppUpdateChecker {
 
-    fun fetchLatest(): AppLatestRelease {
+    fun fetchLatest(token: String): AppLatestRelease {
         val request = Request.Builder()
             .url(LATEST_RELEASE_URL)
             .header("Accept", "application/vnd.github+json")
             .header("User-Agent", USER_AGENT)
+            .header("Authorization", "Bearer $token")
             .build()
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) {
@@ -51,7 +52,7 @@ internal object AppUpdateChecker {
                 }
             val tag = json.optString("tag_name").trim()
             val url = json.optString("html_url").trim()
-            if (tag.isEmpty() || url.isEmpty()) {
+            if (!tag.matches(Regex("v?[0-9]{1,8}[.][0-9]{1,8}[.][0-9]{1,8}")) || url != "$RELEASES/tag/$tag") {
                 throw IOException(
                     AppStrings.get(
                         R.string.update_err_github_release_missing_fields,
@@ -83,10 +84,13 @@ internal object AppUpdateChecker {
     }
 
     private val client = OkHttpClient.Builder()
+        .followRedirects(false)
+        .followSslRedirects(false)
         .connectTimeout(8, TimeUnit.SECONDS)
         .readTimeout(8, TimeUnit.SECONDS)
         .build()
 
-    private const val LATEST_RELEASE_URL = "https://api.github.com/repos/Mangi-11/Eta/releases/latest"
+    const val RELEASES = "https://github.com/guyu49886-design/Xiaoyi/releases"
+    private const val LATEST_RELEASE_URL = "https://api.github.com/repos/guyu49886-design/Xiaoyi/releases/latest"
     private const val USER_AGENT = "Eta-Update-Checker"
 }
