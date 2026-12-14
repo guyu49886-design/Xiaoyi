@@ -80,6 +80,7 @@ internal fun BrowserAddressBar(
     onOpenExternal: () -> Unit,
     onClosePage: () -> Unit,
     onClearData: () -> Unit,
+    onInspect: () -> Unit,
 ) {
     val colors = MiuixTheme.colorScheme
     val addressLabel = stringResource(R.string.browser_search_or_address)
@@ -167,6 +168,11 @@ internal fun BrowserAddressBar(
         }
         BrowserOverflowMenu(
             items = listOf(
+                DropdownItem(
+                    text = "开发者工具 · JS",
+                    enabled = !snapshot.isLoading && io.github.mangi.eta.agent.browser.canInspectPage(snapshot.url),
+                    onClick = onInspect,
+                ),
                 DropdownItem(
                     text = stringResource(R.string.browser_open_external),
                     enabled = snapshot.url.startsWith("http://") || snapshot.url.startsWith("https://"),

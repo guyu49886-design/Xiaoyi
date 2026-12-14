@@ -56,6 +56,8 @@ internal fun AgentBrowserScreen(
     val scope = rememberCoroutineScope()
     val noExternalAppMessage = stringResource(R.string.browser_no_external_app)
     val snapshot by session.snapshots.collectAsStateWithLifecycle()
+    var inspecting by remember(session, snapshot.url) { mutableStateOf(false) }
+    if (inspecting) BrowserTools(session, snapshot.url, snapshot.host) { inspecting = false }
     val address = remember(session) { TextFieldState() }
     var addressFocused by remember(session) { mutableStateOf(false) }
     var actionPending by remember(session) { mutableStateOf(false) }
@@ -148,6 +150,7 @@ internal fun AgentBrowserScreen(
                 keyboard?.hide()
                 launchBrowserAction { session.resetFromUser() }
             },
+            onInspect = { inspecting = true },
             onClearData = { showClearDataDialog = true },
         )
         BrowserWebViewHost(session = session, modifier = Modifier.weight(1f))

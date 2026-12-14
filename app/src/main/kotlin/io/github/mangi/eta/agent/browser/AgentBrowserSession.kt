@@ -103,6 +103,42 @@ internal class AgentBrowserSession(
 
     @Volatile
     private var webView: WebView? = null
+    private var inspector: ((String?) -> Unit)? = null
+
+    // Main thread only. No JS bridge or application-wide debugging port.
+    fun inspectPage(listener: ((String?) -> Unit)?) { inspector = listener }
+
+    fun runPageScript(url: String, source: String) {
+        val view = webView
+        val output = inspector ?: return
+        if (view == null || view.url != url || currentLoading || isDataClearing() ||
+            !canInspectPage(url) || source.length !in 1..32768) {
+            output("页面不可用或脚本超出 32 KiB")
+            return
+        }
+        val script = """
+            (() => {
+              if (location.href !== ${JSONObject.quote(url)}) return "页面已切换";
+              try {
+                const result = (0,eval)(${JSONObject.quote(source)});
+                const text = typeof result === 'string' ? result : JSON.stringify(result);
+                return String(text === undefined ? result : text).slice(0,8000);
+              } catch (error) { return String(error).slice(0,2000); }
+            })()
+        """.trimIndent()
+        view.evaluateJavascript(script) { result ->
+            if (webView === view && view.url == url && inspector === output) {
+                output("‹ " + runCatching { JSONTokener(result).nextValue().toString() }.getOrDefault("无返回值"))
+            }
+        }
+    }
+
+    private fun closeInspector() {
+        val previous = inspector
+        inspector = null
+        previous?.invoke(null)
+    }
+
 
     @Volatile
     private var attachedContainer: ViewGroup? = null
@@ -746,6 +782,7 @@ internal class AgentBrowserSession(
     }
 
     private fun destroyWebViewOnMain() {
+        closeInspector()
         val view = webView ?: return
         (view.parent as? ViewGroup)?.removeView(view)
         runCatching { view.stopLoading() }
@@ -1021,6 +1058,7 @@ internal class AgentBrowserSession(
     private inner class BrowserClient : WebViewClient() {
         override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
             if (webView !== view) return
+            closeInspector()
             currentUrl = url.orEmpty()
             currentHost = hostOf(currentUrl)
             currentTitle = view.title.orEmpty()
@@ -1096,6 +1134,11 @@ internal class AgentBrowserSession(
     }
 
     private inner class BrowserChrome : WebChromeClient() {
+        override fun onConsoleMessage(message: android.webkit.ConsoleMessage): Boolean {
+            inspector?.invoke("[${message.messageLevel()} · ${message.lineNumber()}] " + message.message().orEmpty().take(1200))
+            return true
+        }
+
         override fun onReceivedTitle(view: WebView, title: String?) {
             if (webView !== view) return
             currentTitle = title.orEmpty()
@@ -1178,3 +1221,8 @@ internal class AgentBrowserSession(
     }
 
 }
+
+internal fun canInspectPage(url: String): Boolean = runCatching {
+    val target = java.net.URI(url)
+    target.scheme in setOf("http", "https") && !target.host.isNullOrBlank() && target.userInfo == null
+}.getOrDefault(false)
